@@ -52,7 +52,7 @@ python -m evolutionary ackley --dimension 30 --population 100 --offspring 50 --g
 
 Each experiment writes a JSON summary, a convergence CSV, and (with `--plot`) PNG figures under `results/`. The TSP output contains the actual node IDs in a closed tour; Ackley output contains the best vector and step sizes.
 
-For larger TSP experiments, obtain the coordinate files `zi929.tsp` and `ar9152.tsp` from their original benchmark distributor and place them in `data/`. These third-party datasets are not redistributed here; their permissions have not been established. The synthetic demo is included.
+The `data/` directory includes the original TSP input instances (`city1.tsp`, `city2.tsp`, `city3.tsp`, `zi929.tsp`, and `ar9152.tsp`) and a small synthetic smoke-test instance. The original coordinate files retain their source headers and are derived from National Imagery and Mapping Agency data. The country benchmarks are documented in the [University of Waterloo National TSP collection](https://www.math.uwaterloo.ca/tsp/world/summary.html). The original files are included as benchmark inputs, not claimed as original data.
 
 ```bash
 python -m evolutionary tsp data/zi929.tsp --population 200 --generations 1000 --seed 42 --plot
@@ -69,7 +69,7 @@ evolutionary/
   strategy.py      Evolution strategy and Ackley objective
   __main__.py      Command-line interface and experiment export
 data/
-  demo.tsp         Synthetic demonstration instance
+  *.tsp            Original benchmark and synthetic demonstration instances
 examples/          Reproducible example results and figures
 tests/             Automated correctness and reproducibility tests
 .github/workflows/ GitHub Actions continuous integration
@@ -91,5 +91,6 @@ Implementation highlights:
 - Reproducible randomness and configurable experiment parameters.
 - Continuous Ackley fitness rather than integer truncation, unbiased recombination, positive step sizes, bounded mutation and a finite iteration budget.
 - Example outputs are generated from the current implementation.
+
 
 
