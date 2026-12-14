@@ -1,0 +1,19 @@
+NAME: demo
+TYPE: TSP
+COMMENT: Synthetic demonstration coordinates
+DIMENSION: 12
+EDGE_WEIGHT_TYPE: EUC_2D
+NODE_COORD_SECTION
+1 0 0
+2 3 1
+3 7 0
+4 9 3
+5 8 7
+6 5 9
+7 1 8
+8 -1 4
+9 3 4
+10 6 5
+11 2 6
+12 5 2
+EOF
